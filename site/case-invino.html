@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кейс invinopapulos</title>
+<link rel="artifact-thumbnail" href="media/inv-scene.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiny5&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: монография медиахудожника — сухо, точно, много воздуха вокруг светящегося металла
+   IDEA: страница ведёт себя как городской медиафасад ночью — чёрное полотно, на нём горят ролики
+   PICTURE: шоурил на весь первый экран, дальше каждый ролик как отдельный «экран»
+   COLOUR and TYPE: чёрный ПИПФ, красный #ff1a1a как сигнал, кремовый текст allnurikkk; Unbounded + JetBrains Mono
+   LAYOUT: широкие полосы во всю ширину, текст до 640px, пиксельный узор по краям как на фасадах */
+:root{color-scheme:dark;--bg:#0E0D0C;--ink:#EFEAE0;--mute:#A39C91;--red:#F07A2E;--line:#2B2723;--panel:#191715}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;margin:0;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(30px,5.2vw,64px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3.2vw,40px);font-weight:600}
+h3{font-size:clamp(18px,2vw,24px);font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--ink)}
+video,img{display:block;width:100%;height:auto;background:#000}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{color:var(--mute);font-size:13px}
+.red{color:var(--red)}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:18px;align-items:center;padding:14px max(5vw,16px);background:rgba(11,11,11,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13px}
+nav.top b{font-family:Unbounded;font-weight:600;margin-right:auto}
+nav.top a{text-decoration:none;color:var(--mute)}nav.top a:hover{color:var(--ink)}
+@media(max-width:720px){nav.top a.opt{display:none}}
+.hero{position:relative;background:#000}
+.hero video{max-height:88vh;object-fit:cover}
+.hero .cap{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(32px,4vw,56px)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.meta div{font-size:14px}.meta .lab{display:block;margin-bottom:4px}
+@media(max-width:600px){.hero video{aspect-ratio:1/1;object-fit:cover}}
+@media(max-width:820px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.rules li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rules li::before{content:"";width:12px;height:12px;background:var(--red);margin-top:6px}
+.work{border-top:1px solid var(--line)}
+.work .screen{margin:28px 0;position:relative}
+.wt{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wt .lab{white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols .lab{display:block;margin-bottom:6px}
+.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.pair video,.pair img{aspect-ratio:16/9;object-fit:cover}
+.pair figure,.stills figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);padding-top:8px}
+@media(max-width:600px){.pair,.stills{grid-template-columns:minmax(0,1fr)}}
+.facades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;margin-top:16px}
+.facades video{width:auto;max-width:100%;max-height:420px;margin:0 auto}
+.facades figure{margin:0;text-align:center}
+.flow{display:grid;grid-template-columns:minmax(0,4fr) 56px minmax(0,8fr);gap:20px;align-items:center;margin-top:36px}
+.flow figure{margin:0}.flow img{aspect-ratio:16/10;object-fit:cover}
+.flow .src img{aspect-ratio:4/5;border:2px solid var(--red)}
+.flow figcaption b{color:var(--ink);font-weight:500}
+.arrow{height:4px;background:var(--red);position:relative}.arrow::after{content:"";position:absolute;right:-2px;top:-8px;border:10px solid transparent;border-left:14px solid var(--red);border-right:0}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{width:4px;height:40px;margin:0 auto}.arrow::after{right:auto;left:-8px;top:auto;bottom:-12px;border:10px solid transparent;border-top:14px solid var(--red);border-bottom:0}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:16px}
+.press{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:820px){.press{grid-template-columns:minmax(0,1fr)}.flow{display:grid;grid-template-columns:minmax(0,4fr) 56px minmax(0,8fr);gap:20px;align-items:center;margin-top:36px}
+.flow figure{margin:0}.flow img{aspect-ratio:16/10;object-fit:cover}
+.flow .src img{aspect-ratio:4/5;border:2px solid var(--red)}
+.flow figcaption b{color:var(--ink);font-weight:500}
+.arrow{height:4px;background:var(--red);position:relative}.arrow::after{content:"";position:absolute;right:-2px;top:-8px;border:10px solid transparent;border-left:14px solid var(--red);border-right:0}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{width:4px;height:40px;margin:0 auto}.arrow::after{right:auto;left:-8px;top:auto;bottom:-12px;border:10px solid transparent;border-top:14px solid var(--red);border-bottom:0}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+blockquote{margin:0;font-family:Unbounded;font-size:clamp(20px,2.6vw,32px);line-height:1.2;font-weight:600}
+.pix{height:28px;background-image:linear-gradient(90deg,var(--red) 0 14px,transparent 14px 28px,var(--red) 28px 42px,transparent 42px 70px,var(--red) 70px 84px,transparent 84px 98px);background-size:98px 14px;background-repeat:repeat-x;opacity:.85}
+.pix.b{background-position:49px 14px;background-size:98px 14px;height:28px;margin-top:-14px}
+.cta{background:var(--red);color:#0b0b0b}
+.cta a{color:#0b0b0b;font-weight:500}
+.cta h2{font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid #0b0b0b;text-decoration:none;font-family:Unbounded;font-size:14px;font-weight:600}
+.btn:hover,.btn:focus-visible{background:#0b0b0b;color:var(--red);outline:none}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* вариант в стиле сайта: Tiny5 + Onest, оранжевый акцент, без скруглений */
+body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,nav.top b,.btn{font-family:"Tiny5",monospace !important; font-weight:400 !important; text-transform:uppercase; letter-spacing:0}
+h1{line-height:1}
+h2,h3{line-height:1.05}
+.lab{font:600 12px/1.5 "Onest",sans-serif; letter-spacing:.08em; text-transform:uppercase}
+figcaption{font-family:"Onest",sans-serif}
+blockquote{font-family:"Onest",sans-serif !important; font-weight:500}
+.rules li b,.flow figcaption b{font-weight:600}
+/* «Пять правил»: без квадратиков, список по центру высоты рядом с картинкой */
+.rules li{grid-template-columns:minmax(0,1fr)}
+.rules li::before{content:none}
+.two:has(.rules){align-items:center}
+.flow .src img{border:0}
+</style>
+<style>
+/* invinopapulos: вертикальные ролики 9:16 и вертикальные кадры */
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.vgrid video,.vgrid img{aspect-ratio:9/16;object-fit:cover}
+.vgrid figure{margin:0}
+.hero9{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero9 video{aspect-ratio:9/16;object-fit:cover;max-height:80vh}
+.wide img{aspect-ratio:16/9;object-fit:cover}
+.work .screen.v9{max-width:360px}
+.work .row9{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.work .row9 .cols{grid-template-columns:minmax(0,1fr)}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px;margin-top:28px;max-width:820px}
+.ba figure{margin:0}.ba img{aspect-ratio:3/4;object-fit:cover}
+.ba figure:nth-child(odd) img{filter:saturate(.85)}
+.task-o{background:var(--red);color:#0E0D0C}
+.task-o .lab{color:rgba(14,13,12,.7)}
+.task-o h2{color:#0E0D0C}
+.draft{border-left:2px solid var(--red);padding-left:12px}
+@media(max-width:820px){.hero9,.work .row9{grid-template-columns:minmax(0,1fr)}.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html#cases" style="color:var(--ink)">← На сайт</a><b>allnurikkk</b><a class="opt" href="#task">Задача</a><a class="opt" href="#idea">Идея</a><a class="opt" href="#places">Места</a><a class="opt" href="#works">Ролики</a><a href="#process">Процесс</a></nav>
+
+<header class="band"><div class="wrap hero9">
+  <video src="works/v/komi.mp4" poster="works/p/komi.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+  <div>
+    <div class="lab">Кейс invinopapulos · ролики под гастрособытия · 2026</div>
+    <h1 style="margin-top:14px">Три события — три ролика в одном стиле</h1>
+    <p style="margin-top:20px;font-size:16px">Анимационные ролики для гастроквартирников invinopapulos. У каждого события своя тема, а визуальный язык общий — авангард, который я взял из логотипа заказчика.</p>
+    <div class="meta" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div><span class="lab">Клиент</span>invinopapulos — гастроквартирники</div>
+      <div><span class="lab">Роль</span>Идея, персонажи, локации, анимация</div>
+      <div><span class="lab">Объём</span>3 ролика · 9:16</div>
+      <div><span class="lab">Инструменты</span>Midjourney, Nano Banana, Seedance</div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band task-o" id="task"><div class="wrap"><div class="lab">01 — задача</div></div><div class="wrap two" style="align-items:start;margin-top:12px">
+  <div><h2>Под каждый квартирник — свой ролик</h2></div>
+  <div>
+    <p>Нужно было сделать анимационные ролики для гастроквартирников invinopapulos — под каждый квартирник свою тему.</p>
+    <p>Главное — одна стилистика на всю серию, но под разные форматы событий: квартирник, поп-ап и гостевую смену в баре.</p>
+    <p class="lab">Формат роликов — вертикальный, 9:16.</p>
+  </div>
+</div></section>
+
+<section class="band" id="idea"><div class="wrap">
+  <div class="two" style="align-items:center">
+    <figure style="margin:0"><img src="media/inv-logo.jpg" alt="Логотип invinopapulos: две фигуры в духе «Спортсменов» Малевича, одна с бутылкой вина, другая с бокалом"><figcaption>Логотип invinopapulos — отсюда стиль всей серии</figcaption></figure>
+    <div><div class="lab">02 — идея</div><h2 style="margin-top:12px">Стиль — из логотипа заказчика</h2>
+    <p style="margin-top:16px">В логотипе invinopapulos — авангард. Я сделал его языком всей серии: геометрия, лоскутные цветные плоскости, яркие стены и мебель. Так ролики узнаются сразу, даже без надписи, и все вместе выглядят как одна история.</p></div>
+  </div>
+  <figure class="wide" style="margin:32px 0 0"><img src="media/inv-chars.jpg" alt="Пять персонажей в полный рост в пальто из цветных лоскутов — лист персонажей"><figcaption>Персонажи серии: одежда собрана из цветных лоскутов, как полотно авангарда</figcaption></figure>
+  <div class="vgrid" style="margin-top:16px">
+    <figure><img src="media/inv-loc.jpg" alt="Кухня с островом в ярких цветных плоскостях"><figcaption>Локация — кухня в цветах авангарда</figcaption></figure>
+    <figure><img src="media/inv-chef.jpg" alt="Шеф-повар в белом кителе — иллюстрация"><figcaption>Шеф в том же стиле</figcaption></figure>
+    <figure><img src="media/inv-scene-chef.jpg" alt="Шеф и гости у кухонного острова с едой и вином"><figcaption>Все вместе — кадр ролика</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="places"><div class="wrap">
+  <div class="lab">03 — места</div><h2 style="margin-top:12px">Настоящие места — в авангарде</h2>
+  <p style="margin-top:16px">Действие роликов происходит там же, где проходят события. Я взял фотографии рюмочной «Рюмка» и кулинарной студии, где был коми-квартирник, и перевёл их в авангард: та же планировка, мебель и свет, но цвет и форма из логотипа.</p>
+  <div class="ba">
+    <figure><img src="media/inv-real-studio.jpg" alt="Кулинарная студия: кухонные острова, вытяжки, тёмные стены — фото"><figcaption>Кулинарная студия — фото</figcaption></figure>
+    <figure><img src="media/komi-loc.jpg" alt="Та же кулинарная студия в авангарде: цветные вытяжки, оранжевые острова, геометрические стены"><figcaption>В авангарде — коми-квартирник</figcaption></figure>
+    <figure><img src="media/inv-real-38.jpg" alt="Зал рюмочной: столик у окна, синие барные стулья, чертёж здания на стене — фото"><figcaption>«Рюмка», зал — фото</figcaption></figure>
+    <figure><img src="media/inv-ryumka-guest.jpg" alt="Тот же зал в авангарде, в дверях гостья в леопардовом пальто"><figcaption>В авангарде</figcaption></figure>
+    <figure><img src="media/inv-real-39.jpg" alt="Барная стойка с неоновой лампой и леопардовой шторой — фото"><figcaption>«Рюмка», бар — фото</figcaption></figure>
+    <figure><img src="media/inv-ryumka-bar.jpg" alt="Та же стойка в авангарде: бармен и шеф за баром"><figcaption>В авангарде</figcaption></figure>
+    <figure><img src="media/inv-real-40.jpg" alt="Столик между двумя окнами, синие стулья — фото"><figcaption>«Рюмка», окна — фото</figcaption></figure>
+    <figure><img src="media/inv-ryumka-couple.jpg" alt="Тот же столик в авангарде, за ним пара гостей"><figcaption>В авангарде</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="works" style="background:var(--panel)"><div class="wrap">
+  <div class="lab">04 — ролики</div><h2 style="margin-top:12px">Три события — три темы</h2>
+
+  <article class="work" style="margin-top:40px;padding-top:28px">
+    <div class="wt"><h3>Коми-пермяцкий квартирник</h3><span class="lab">9:16 · со звуком</span></div>
+    <div class="row9">
+      <div class="screen v9" style="margin:0"><video src="works/v/komi.mp4" poster="works/p/komi.jpg" muted loop playsinline controls preload="none"></video></div>
+      <div>
+        <div class="cols"><div><span class="lab">Тема</span>Коми-пермяцкий квартирник.</div></div>
+        <div class="stills" style="margin-top:20px">
+          <figure><img src="media/komi-scene.jpg" alt="Гости в фартуках из цветных плоскостей лепят выпечку на кухне-студии, в центре девушки в народных костюмах" style="aspect-ratio:9/16;object-fit:cover"><figcaption>Общая сцена</figcaption></figure>
+          <figure><img src="media/komi-girls.jpg" alt="Три девушки в народных костюмах с красной вышивкой" style="aspect-ratio:9/16;object-fit:cover"><figcaption>Девушки в народных костюмах</figcaption></figure>
+        </div>
+        <figure class="wide" style="margin:12px 0 0"><img src="media/komi-guests.jpg" alt="Шесть гостей в фартуках из цветных лоскутов"><figcaption>Гости квартирника</figcaption></figure>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" style="margin-top:56px;padding-top:28px">
+    <div class="wt"><h3>Поп-ап: бургеры и «Цезарь»</h3><span class="lab">9:16</span></div>
+    <div class="row9">
+      <div class="screen v9" style="margin:0"><video src="works/v/popup.mp4" poster="works/p/popup.jpg" muted loop playsinline controls preload="none"></video></div>
+      <div>
+        <div class="cols"><div><span class="lab">Тема</span>Поп-ап с бургерами и салатом «Цезарь». Шеф выносит бургеры гостям на кухню-сцену.</div></div>
+        <div class="stills" style="margin-top:20px">
+          <figure><img src="media/inv-chef-burger.jpg" alt="Шеф держит поднос с бургерами" style="aspect-ratio:9/16;object-fit:cover"><figcaption>Шеф с бургерами</figcaption></figure>
+          <figure><img src="media/inv-burger.jpg" alt="Четыре бургера на синем подносе на фоне цветной плитки" style="aspect-ratio:9/16;object-fit:cover"><figcaption>Блюдо крупно</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="work" style="margin-top:56px;padding-top:28px">
+    <div class="wt"><h3>Гостевая смена в «Рюмке»</h3><span class="lab">9:16</span></div>
+    <div class="row9">
+      <div class="screen v9" style="margin:0"><video src="works/v/smena.mp4" poster="works/p/smena.jpg" muted loop playsinline controls preload="none"></video></div>
+      <div>
+        <div class="cols"><div><span class="lab">Тема</span>Гостевая смена invinopapulos в рюмочной «Рюмка»: настойки, коктейли и вепрево колено. Для этого события — свой набор героев и интерьер бара в той же авангардной гамме.</div></div>
+        <figure class="wide" style="margin:20px 0 0"><img src="media/inv-ryumka-chars.jpg" alt="Четыре авангардных персонажа с рюмками и закусками"><figcaption>Герои гостевой смены</figcaption></figure>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <div class="lab">05 — процесс</div><h2 style="margin-top:12px">Сначала мир, потом движение</h2>
+  <p style="margin-top:16px">Для каждого события я сначала собирал статичные кадры: место в авангарде, персонажей и общую сцену. Движение и камеру сначала собирал в Blender простыми серыми фигурами — clay-рендером. Когда картинка складывалась в один стиль, кадры оживали в анимации, а потом собирались в ролик со звуком.</p>
+  <div class="vgrid" style="margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px">
+    <figure><video src="media/komi-clay.mp4" poster="media/komi-clay.jpg" muted loop playsinline controls preload="none"></video><figcaption>Clay-рендер в Blender — коми-квартирник</figcaption></figure>
+    <figure><video src="media/ryumka-clay.mp4" poster="media/ryumka-clay.jpg" muted loop playsinline controls preload="none"></video><figcaption>Clay-рендер в Blender — «Рюмка»</figcaption></figure>
+  </div>
+</div></section>
+
+<div class="pix" aria-hidden="true"></div><div class="pix b" aria-hidden="true"></div>
+<section class="band cta"><div class="wrap">
+  <h2>Нужны ролики под ваши события?</h2>
+  <p style="margin-top:16px">Предложу три идеи на выбор, дальше бриф, договор и работа под ключ — от идеи до готовых роликов в едином стиле.</p>
+  <div class="btns"><a class="btn" href="https://t.me/allnurikkk">Telegram @allnurikkk</a></div>
+</div></section>
+<footer>Нурлан Аликин · AI-креатор · 2026</footer>
+<script>
+{
+  const vids=[...document.querySelectorAll('.work video, #process video')];
+  const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()}},{threshold:.35});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) vids.forEach(v=>io.observe(v));
+}
+</script>
+</body>
+</html>

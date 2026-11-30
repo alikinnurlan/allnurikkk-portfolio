@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кейс ПИПФ'26 — медиафасады Перми</title>
+<link rel="artifact-thumbnail" href="media/pd_fan.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiny5&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: монография медиахудожника — сухо, точно, много воздуха вокруг светящегося металла
+   IDEA: страница ведёт себя как городской медиафасад ночью — чёрное полотно, на нём горят ролики
+   PICTURE: шоурил на весь первый экран, дальше каждый ролик как отдельный «экран»
+   COLOUR and TYPE: чёрный ПИПФ, красный #ff1a1a как сигнал, кремовый текст allnurikkk; Unbounded + JetBrains Mono
+   LAYOUT: широкие полосы во всю ширину, текст до 640px, пиксельный узор по краям как на фасадах */
+:root{color-scheme:dark;--bg:#0E0D0C;--ink:#EFEAE0;--mute:#A39C91;--red:#F07A2E;--line:#2B2723;--panel:#191715}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;margin:0;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(30px,5.2vw,64px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3.2vw,40px);font-weight:600}
+h3{font-size:clamp(18px,2vw,24px);font-weight:600}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--ink)}
+video,img{display:block;width:100%;height:auto;background:#000}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{color:var(--mute);font-size:13px}
+.red{color:var(--red)}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:18px;align-items:center;padding:14px max(5vw,16px);background:rgba(11,11,11,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13px}
+nav.top b{font-family:Unbounded;font-weight:600;margin-right:auto}
+nav.top a{text-decoration:none;color:var(--mute)}nav.top a:hover{color:var(--ink)}
+@media(max-width:720px){nav.top a.opt{display:none}}
+.hero{position:relative;background:#000}
+.hero video{max-height:88vh;object-fit:cover}
+.hero .cap{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(32px,4vw,56px)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.meta div{font-size:14px}.meta .lab{display:block;margin-bottom:4px}
+@media(max-width:600px){.hero video{aspect-ratio:1/1;object-fit:cover}}
+@media(max-width:820px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.rules li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rules li::before{content:"";width:12px;height:12px;background:var(--red);margin-top:6px}
+.work{border-top:1px solid var(--line)}
+.work .screen{margin:28px 0;position:relative}
+.wt{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.wt .lab{white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols .lab{display:block;margin-bottom:6px}
+.stills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.pair video,.pair img{aspect-ratio:16/9;object-fit:cover}
+.pair figure,.stills figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);padding-top:8px}
+@media(max-width:600px){.pair,.stills{grid-template-columns:minmax(0,1fr)}}
+.facades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;margin-top:16px}
+.facades video{width:auto;max-width:100%;max-height:420px;margin:0 auto}
+.facades figure{margin:0;text-align:center}
+.flow{display:grid;grid-template-columns:minmax(0,4fr) 56px minmax(0,8fr);gap:20px;align-items:center;margin-top:36px}
+.flow figure{margin:0}.flow img{aspect-ratio:16/10;object-fit:cover}
+.flow .src img{aspect-ratio:4/5;border:2px solid var(--red)}
+.flow figcaption b{color:var(--ink);font-weight:500}
+.arrow{height:4px;background:var(--red);position:relative}.arrow::after{content:"";position:absolute;right:-2px;top:-8px;border:10px solid transparent;border-left:14px solid var(--red);border-right:0}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{width:4px;height:40px;margin:0 auto}.arrow::after{right:auto;left:-8px;top:auto;bottom:-12px;border:10px solid transparent;border-top:14px solid var(--red);border-bottom:0}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:16px}
+.press{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:820px){.press{grid-template-columns:minmax(0,1fr)}.flow{display:grid;grid-template-columns:minmax(0,4fr) 56px minmax(0,8fr);gap:20px;align-items:center;margin-top:36px}
+.flow figure{margin:0}.flow img{aspect-ratio:16/10;object-fit:cover}
+.flow .src img{aspect-ratio:4/5;border:2px solid var(--red)}
+.flow figcaption b{color:var(--ink);font-weight:500}
+.arrow{height:4px;background:var(--red);position:relative}.arrow::after{content:"";position:absolute;right:-2px;top:-8px;border:10px solid transparent;border-left:14px solid var(--red);border-right:0}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{width:4px;height:40px;margin:0 auto}.arrow::after{right:auto;left:-8px;top:auto;bottom:-12px;border:10px solid transparent;border-top:14px solid var(--red);border-bottom:0}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+blockquote{margin:0;font-family:Unbounded;font-size:clamp(20px,2.6vw,32px);line-height:1.2;font-weight:600}
+.pix{height:28px;background-image:linear-gradient(90deg,var(--red) 0 14px,transparent 14px 28px,var(--red) 28px 42px,transparent 42px 70px,var(--red) 70px 84px,transparent 84px 98px);background-size:98px 14px;background-repeat:repeat-x;opacity:.85}
+.pix.b{background-position:49px 14px;background-size:98px 14px;height:28px;margin-top:-14px}
+.cta{background:var(--red);color:#0b0b0b}
+.cta a{color:#0b0b0b;font-weight:500}
+.cta h2{font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid #0b0b0b;text-decoration:none;font-family:Unbounded;font-size:14px;font-weight:600}
+.btn:hover,.btn:focus-visible{background:#0b0b0b;color:var(--red);outline:none}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* вариант в стиле сайта: Tiny5 + Onest, оранжевый акцент, без скруглений */
+body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,nav.top b,.btn{font-family:"Tiny5",monospace !important; font-weight:400 !important; text-transform:uppercase; letter-spacing:0}
+h1{line-height:1}
+h2,h3{line-height:1.05}
+.lab{font:600 12px/1.5 "Onest",sans-serif; letter-spacing:.08em; text-transform:uppercase}
+figcaption{font-family:"Onest",sans-serif}
+blockquote{font-family:"Onest",sans-serif !important; font-weight:500}
+.rules li b,.flow figcaption b{font-weight:600}
+/* «Пять правил»: без квадратиков, список по центру высоты рядом с картинкой */
+.rules li{grid-template-columns:minmax(0,1fr)}
+.rules li::before{content:none}
+.two:has(.rules){align-items:center}
+.flow .src img{border:0}
+</style>
+</head>
+<body>
+<nav class="top"><a href="index.html#cases" style="color:var(--ink)">← На сайт</a><b>allnurikkk</b><a class="opt" href="#line">Линейка</a><a class="opt" href="#works">Ролики</a><a class="opt" href="#process">Процесс</a><a class="opt" href="#press">Публикация</a></nav>
+
+<header class="hero">
+  <video src="media/showreel.mp4" poster="media/pd_fan.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+  <div class="cap wrap">
+    <div class="lab">Кейс ПИПФ'26 · «Пермская промышленность в максимальном масштабе» · ноябрь 2026</div>
+    <h1 style="margin-top:14px">Сделал модель один раз — получил целую линейку продукции</h1>
+    <p style="margin-top:20px;font-size:16px">Медиа-арт для XI Пермского инженерно-промышленного форума: авиадвигатель, роборука, добыча калия и фотоника. Из одних и тех же 3D-сцен — ролики, ресайзы под шесть медиафасадов, сводный ролик, заставка ТВ-рекламы, обложка журнала и иллюстрации.</p>
+    <div class="meta">
+      <div><span class="lab">Клиент</span>ПИПФ'26 — Пермский инженерно-промышленный форум</div>
+      <div><span class="lab">Роль</span>Автор медиа-арта: идея, 3D, анимация, адаптации</div>
+      <div><span class="lab">Объём</span>4 ролика → 6 фасадов, сводный 30&nbsp;с, ТВ, печать</div>
+      <div><span class="lab">Инструменты</span>Blender, Midjourney для референсов</div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="task"><div class="wrap two">
+  <div><div class="lab">01 — задача</div><h2 style="margin-top:12px">Показать промышленность так, чтобы заинтересовать прохожего</h2></div>
+  <div>
+    <p>Форум проходит 3–4 декабря в КВЦ «Пермь Экспо». За две недели до него на медиафасадах города нужно было показать достижения предприятий края: как работает авиадвигатель ПД-14, коллаборативный манипулятор Promobot M13, как добывают калийную руду и как устроены фотонные микросхемы и оптоволокно.</p>
+    <p>Готового визуального ТЗ не было. Поэтому первым делом я собрал один пробный ролик — ПД-14 — и на нём утвердил стиль всей серии.</p>
+    <p class="lab">Фасады — это не экран телефона: ролик смотрят на ходу, издалека, днём, на полосах 2912×320 и столбах 192×1152. Картинка должна читаться за секунду.</p>
+  </div>
+</div></section>
+
+
+<section class="band" id="line" style="background:var(--panel)"><div class="wrap">
+  <div class="lab">02 — главное</div><h2 style="margin-top:12px">Одна сцена — вся линейка</h2>
+  <p style="margin-top:16px">Раньше под такой объём собирали команду: 3D-моделлер, аниматор, моушн-дизайнер, иллюстратор, верстальщик ресайзов. Здесь объект строится один раз в Blender, а дальше из той же сцены выходят все форматы — меняются только камера, кадр, материал и длительность.</p>
+  <div class="flow">
+    <figure class="src"><img src="media/eng_red.jpg" alt="3D-модель ПД-14 в Blender"><figcaption><b>Модель в Blender</b><br>ПД-14, M13, комбайн, фотонный чип</figcaption></figure>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="prods">
+      <figure><img src="media/pd_fan.jpg" alt=""><figcaption><b>Мастер-ролики</b><br>4 × 1920×1080, 15–20 с</figcaption></figure>
+      <figure><img src="media/f_hasana.jpg" alt="" style="object-fit:cover"><figcaption><b>Ресайзы под 6 фасадов</b><br>от 192×1152 до 2912×320</figcaption></figure>
+      <figure><img src="media/showreel.jpg" alt=""><figcaption><b>Сводный ролик</b><br>30 с, все четыре сцены</figcaption></figure>
+      <figure><img src="media/tv_outro.jpg" alt=""><figcaption><b>Заставка ТВ-ролика</b><br>финал 20-секундной рекламы</figcaption></figure>
+      <figure><img src="media/cover1.jpg" alt="" style="object-position:center 60%"><figcaption><b>Обложка журнала A4</b><br>послойный PDF для вёрстки</figcaption></figure>
+      <figure><img src="media/eng_real.jpg" alt=""><figcaption><b>Иллюстрации</b><br>стоп-кадры в любом стиле</figcaption></figure>
+    </div>
+  </div>
+  <h3 style="margin-top:56px">Тот же объект — другой стиль, без пересборки</h3>
+  <p style="margin-top:12px">Модель не привязана к одному образу: светящийся бренд-стиль ПИПФ для фасадов и почти фотореальный металл для печати — это одна сцена с другим материалом.</p>
+  <div class="pair" style="margin-top:20px">
+    <figure><img src="media/eng_red.jpg" alt="ПД-14 в стиле ПИПФ"><figcaption>ПД-14 — бренд-стиль</figcaption></figure>
+    <figure><img src="media/eng_real.jpg" alt="ПД-14 реалистично"><figcaption>ПД-14 — изделие</figcaption></figure>
+    <figure><img src="media/arm_red.jpg" alt="M13 в стиле ПИПФ"><figcaption>M13 — бренд-стиль</figcaption></figure>
+    <figure><img src="media/arm_real.jpg" alt="M13 реалистично"><figcaption>M13 — изделие</figcaption></figure>
+  </div>
+  <figure style="margin:40px 0 0"><video src="media/tv_outro.mp4" poster="media/tv_outro.jpg" muted loop playsinline controls preload="none" style="max-width:760px"></video><figcaption>Роборука из фасадного ролика — заставка в финале ТВ-рекламы форума</figcaption></figure>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div>
+    <div class="lab">03 — система серии</div><h2 style="margin-top:12px">Пять правил на&nbsp;все ролики</h2>
+    <img src="media/endblock.jpg" alt="Финальный блок ПИПФ'26: даты, место, слоган" style="margin-top:28px">
+    <p class="lab" style="margin-top:8px">Общий финальный блок: логотип, даты, «Пермская промышленность в деталях», КВЦ «Пермь Экспо».</p>
+  </div>
+  <ul class="rules">
+    <li><span><b>Чистый чёрный фон.</b> Без окружения — только объект. На фасаде чёрный пиксель не светится, и объект «висит» в воздухе города.</span></li>
+    <li><span><b>Тёмный металл и стекло, красное свечение изнутри.</b> Цвет бренда ПИПФ становится энергией внутри машины.</span></li>
+    <li><span><b>Схематичная, но честная анатомия.</b> Внутренности упрощены, но без выдуманных деталей: показываем, как изделие правда работает.</span></li>
+    <li><span><b>Один непрерывный план.</b> Никаких склеек — камера ведёт зрителя по объекту от начала до конца.</span></li>
+    <li><span><b>Объект сам становится логотипом.</b> Каждый ролик заканчивается своим ходом, который рождает «ПИПФ'26», а не просто показывает его.</span></li>
+  </ul>
+</div></section>
+
+<section class="band" id="works" style="background:var(--panel)"><div class="wrap">
+  <div class="lab">04 — ролики</div><h2 style="margin-top:12px">Четыре предприятия — четыре финала</h2>
+
+  <article class="work" style="margin-top:40px;padding-top:28px">
+    <div class="wt"><h3>ПД-14 · авиадвигатель</h3><span class="lab">20 с · 1920×1080</span></div>
+    <div class="screen"><video src="media/pd14.mp4" poster="media/pd_fan.jpg" muted loop playsinline controls preload="none"></video></div>
+    <div class="cols">
+      <div><span class="lab">Что видим</span>Камера отъезжает от вентилятора, створки капота раскрываются, двигатель разворачивается в профиль. Сквозь стеклянную гондолу горит начинка.</div>
+      <div><span class="lab">Финал</span>Двигатель поворачивается анфас и становится буквой «Ф» в логотипе ПИПФ.</div>
+      <div><span class="lab">Роль в серии</span>Пилот. Клиент согласовал его первым, и он задал рендер, свет и финальный блок для остальных.</div>
+    </div>
+  </article>
+
+  <article class="work" style="margin-top:56px;padding-top:28px">
+    <div class="wt"><h3>Promobot M13 · роборука</h3><span class="lab">20 с · 1920×1080</span></div>
+    <div class="screen"><video src="media/m13.mp4" poster="media/m13_grip.jpg" muted loop playsinline controls preload="none"></video></div>
+    <div class="cols">
+      <div><span class="lab">Что видим</span>Шестиосевой манипулятор из тёмного металла и стекла. По проводам внутри бежит электрический сигнал, сустав раскладывается на детали.</div>
+      <div><span class="lab">Финал</span>Рука ставит по одному пикселю на каждую букву, и каждый пиксель резко вырастает в букву «ПИПФ'26».</div>
+      <div><span class="lab">Сложность</span>3D-модели M13 не существовало — руку собрал в Blender по фото и рендерам производителя.</div>
+    </div>
+  </article>
+
+  <article class="work" style="margin-top:56px;padding-top:28px">
+    <div class="wt"><h3>Калий · проходческий комбайн</h3><span class="lab">15 с · режется до 10 с</span></div>
+    <div class="screen"><video src="media/kaliy.mp4" poster="media/k_carve.jpg" muted loop playsinline controls preload="none"></video></div>
+    <div class="cols">
+      <div><span class="lab">Что видим</span>Режущая головка комбайна идёт вдоль неровного пласта. Руда собрана из кубиков-пикселей бренда ПИПФ.</div>
+      <div><span class="lab">Финал</span>Комбайн вырезает «ПИПФ'26» прямо из пласта, буквы остаются стоять. Их пиксели мерцают в цветах бренда и собираются в логотип.</div>
+      <div><span class="lab">Фокус</span>Ролик про работу калийщиков. Комбайн показан деталями крупно, без общего плана.</div>
+    </div>
+  </article>
+
+  <article class="work" style="margin-top:56px;padding-top:28px">
+    <div class="wt"><h3>Фотоника · «Фотонный город»</h3><span class="lab">15 с · 1920×1080</span></div>
+    <div class="screen"><video src="media/optika.mp4" poster="media/o_coil.jpg" muted loop playsinline controls preload="none"></video></div>
+    <div class="cols">
+      <div><span class="lab">Что видим</span>Макро тёмного кристалла фотонной микросхемы. Волноводы светятся красным, как магистрали ночного города.</div>
+      <div><span class="lab">Финал</span>Два оптоволокна выходят из чипа и наматываются в катушку волоконно-оптического гироскопа. Дорожки чипа складываются в логотип.</div>
+      <div><span class="lab">Тема</span>Оптоволоконные и фотонные технологии Пермского края, показанные как медиа-арт.</div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <div class="lab">05 — процесс</div><h2 style="margin-top:12px">Сначала макет, потом красота</h2>
+  <p style="margin-top:16px">Каждый ролик сначала собирается грубым макетом в Blender: тайминг, движение камеры, финал. Клиент утверждает механику — и только потом я довожу материал, свет и детализацию.</p>
+  <div class="pair" style="margin-top:28px">
+    <figure><video src="media/m13_mock.mp4" poster="media/m13_mock.jpg" muted loop playsinline controls preload="none"></video><figcaption>M13 — макет движения, согласован клиентом</figcaption></figure>
+    <figure><img src="media/m13_expl.jpg" alt="Финальная роборука M13 с разобранным суставом"><figcaption>M13 — финал</figcaption></figure>
+    <figure><video src="media/kaliy_mock.mp4" poster="media/k_mock.jpg" muted loop playsinline controls preload="none"></video><figcaption>Калий — макет: тайминг резки и букв</figcaption></figure>
+    <figure><img src="media/k_carve.jpg" alt="Финальный кадр: комбайн вырезает буквы из пласта"><figcaption>Калий — финал</figcaption></figure>
+  </div>
+  <p class="lab" style="margin-top:24px">Финалы искали итерациями: у руки было несколько вариантов концовки, пока не нашёлся ход «один пиксель — одна буква».</p>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+  <div class="lab">06 — ресайзы</div><h2 style="margin-top:12px">Один мастер — шесть фасадов</h2>
+  <p style="margin-top:16px">Ресайзы не перерисовываются заново: из мастер-сцены собраны версии под технические требования шести медиафасадов Перми: 25 кадров в секунду, хронометраж 10 или 15 секунд, возрастная маркировка 12+. На Героев Хасана — синхронный ролик на две половины фасада.</p>
+  <figure style="margin:28px 0 0"><video src="media/f_hasana.mp4" muted loop playsinline autoplay preload="metadata"></video><figcaption>Героев Хасана, 54 — 2912×320</figcaption></figure>
+  <div class="facades">
+    <figure><video src="media/f_lenina.mp4" muted loop playsinline autoplay preload="metadata"></video><figcaption>Ленина, 60 — 192×1152</figcaption></figure>
+    <figure><video src="media/f_rim.mp4" muted loop playsinline autoplay preload="metadata"></video><figcaption>ДЦ РИМ — 504×1296</figcaption></figure>
+    <figure><video src="media/f_liner.mp4" muted loop playsinline autoplay preload="metadata"></video><figcaption>ТЦ «Лайнер» — 840×1200</figcaption></figure>
+  </div>
+</div></section>
+
+
+
+<section class="band" id="press"><div class="wrap press">
+  <img src="media/post.png" alt="Публикация о проекте в Telegram" style="background:none">
+  <div>
+    <div class="lab">07 — результат</div>
+    <blockquote style="margin-top:16px">«Автором видеоарта стал молодой медиахудожник Нурлан Аликин»</blockquote>
+    <p style="margin-top:20px">Две недели ролики идут на медиафасадах Перми, а о проекте и его авторе написали в официальном анонсе форума.</p>
+  </div>
+</div></section>
+
+<div class="pix" aria-hidden="true"></div><div class="pix b" aria-hidden="true"></div>
+<section class="band cta"><div class="wrap">
+  <h2>Нужен медиа-арт для бренда, события или экрана?</h2>
+  <p style="margin-top:16px">Предложу три идеи на выбор, дальше бриф, договор и работа под ключ — от идеи до готовых файлов под ваши носители.</p>
+  <div class="btns">
+    <a class="btn" href="https://t.me/allnurikkk">Telegram @allnurikkk</a>
+  </div>
+</div></section>
+<footer>Нурлан Аликин · AI-креатор и медиахудожник · 2026</footer>
+
+<script>
+{
+  const vids=[...document.querySelectorAll('.work video, #process video')];
+  const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.preload='auto';const p=v.play();if(p)p.catch(()=>{})}else v.pause()}},{threshold:.35});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) vids.forEach(v=>io.observe(v));
+}
+</script>
+</body>
+</html>

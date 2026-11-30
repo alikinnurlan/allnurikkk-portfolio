@@ -1,0 +1,8 @@
+# Текст — с единым переносом строк, медиа — как бинарные файлы (Git не пытается их сравнивать)
+* text=auto eol=lf
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.webp binary
+*.mp4  binary
+*.mov  binary
