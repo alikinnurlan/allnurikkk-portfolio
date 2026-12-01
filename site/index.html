@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>allnurikkk — портфолио AI-креатора</title>
+<title>Макет allnurikkk</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -422,6 +422,29 @@ dialog.viewer::backdrop{background:rgba(8,7,6,.88)}
   .pr{padding:16px 0}
   .pix-list{padding-bottom:0; margin-right:0; border-top:1px solid var(--color-border)} .pix-view{margin-left:0; max-width:none}
 }
+/* телефон: услуги — карточки, листаются вбок; следующая выглядывает справа */
+.pix-sw{display:none}
+@media (max-width:759px){
+  .pix-grid{display:none}
+  .pix-sw{display:block; margin-top:24px}
+  .sw-track{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .sw-track::-webkit-scrollbar{display:none}
+  .sw-c{flex:0 0 86%; scroll-snap-align:start; display:flex; flex-direction:column; padding:0; background:var(--color-surface); border:1px solid var(--color-border); border-radius:0; color:var(--color-text); text-align:left; font:inherit; cursor:pointer}
+  .sw-c:focus-visible{outline:2px solid var(--color-focus); outline-offset:-2px}
+  .sw-m{position:relative; display:block; aspect-ratio:4/5; max-height:50vh; width:100%; overflow:hidden; background:var(--color-bg)}
+  .sw-m img,.sw-m video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; display:block}
+  .sw-m video{opacity:0; transition:opacity .4s} .sw-m video.on{opacity:1}
+  .sw-t{display:flex; flex-direction:column; gap:8px; flex:1; padding:16px}
+  .sw-nm{font:var(--display-weight) 1.375rem/1.1 var(--font-display); text-transform:uppercase; text-wrap:balance}
+  .sw-d{font:400 .9375rem/1.5 var(--font-body); color:var(--color-text-muted)}
+  .sw-go{margin-top:auto; padding-top:8px; font:600 .8125rem/1 var(--font-body); letter-spacing:.08em; text-transform:uppercase}
+  .sw-go .arr{color:var(--color-accent)}
+  .sw-dots{display:flex; justify-content:center; gap:4px; margin-top:12px}
+  .sw-dots button{display:grid; place-items:center; width:32px; height:32px; padding:0; background:none; border:0; cursor:pointer}
+  .sw-dots button::before{content:""; width:10px; height:10px; box-sizing:border-box; border:1px solid var(--color-border-strong)}
+  .sw-dots button.on::before{background:var(--color-accent); border-color:var(--color-accent)}
+  :root.glass .sw-c{background:rgba(14,13,12,.55); border-color:var(--glass-line)}
+}
 
 /* вариант фона «жидкое стекло»: размытые тёплые пятна за сайтом, содержимое — на матовых панелях поверх */
 :root.glass{--glass:rgba(14,13,12,.25); --glass-line:rgba(239,234,224,.12); --glass-blur:blur(16px) saturate(140%)}
@@ -603,6 +626,7 @@ dialog.viewer::backdrop{background:rgba(8,7,6,.88)}
         <div class="pix-list" id="pix-list"></div>
         <div class="pix-view"><div class="pix-frame"><canvas id="pix-cv" aria-hidden="true"></canvas><video id="pix-vid" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
       </div>
+      <div class="pix-sw" id="pix-sw"><div class="sw-track" id="sw-track"></div><div class="sw-dots" id="sw-dots"></div></div>
     </div>
     <div class="wrap">
       <h2 class="h2" id="works-h">Работы</h2><p class="sub">Выберите направление</p>
@@ -1121,7 +1145,24 @@ dlg.addEventListener("touchend",e=>{if(!sx)return; const dx=e.changedTouches[0].
   const unmark=()=>rows.forEach(r=>r.classList.remove("on"));
   if(hov) list.addEventListener("pointerleave",unmark);
   list.addEventListener("focusout",e=>{if(hov&&!list.contains(e.relatedTarget))unmark();});
-  const onSc=()=>{if(hov||!document.documentElement.classList.contains("pix-on"))return; const pb=cv.getBoundingClientRect().bottom, mid=pb+(innerHeight-pb)*.45; let best=0,bd=1e9;
+  // телефон: карточки услуг листаются вбок; карточка открывает работы направления (общий обработчик [data-door])
+  const swT=$("#sw-track"), swD=$("#sw-dots");
+  swT.innerHTML=items.map(it=>{const w=SVC_WORK[SERVICES[it.i][0]];
+    return `<button type="button" class="sw-c" data-door="${it.door}" data-tab="${it.tab}" aria-label="${it.name} — смотреть работы">`
+      +`<span class="sw-m"><img src="${it.img}" alt="${(w&&w.alt)||""}" loading="lazy" decoding="async">${it.loop&&!still?`<video muted loop playsinline preload="none" aria-hidden="true" data-src="${it.loop}"></video>`:""}</span>`
+      +`<span class="sw-t"><span class="sw-nm">${it.name}</span><span class="sw-d">${it.desc}</span><span class="sw-go">Смотреть работы <span class="arr">→</span></span></span></button>`;}).join("");
+  swD.innerHTML=items.map((it,k)=>`<button type="button" aria-label="${it.name}"${k?"":' class="on" aria-current="true"'}></button>`).join("");
+  const swC=[...swT.children], dots=[...swD.children];
+  const swAt=()=>{const c=swC[0]; if(!c)return 0; const step=c.offsetWidth+12, max=swT.scrollWidth-swT.clientWidth; return swT.scrollLeft>=max-2?swC.length-1:Math.round(swT.scrollLeft/step);};
+  const swPlay=k=>swC.forEach((c,j)=>{const v=c.querySelector("video"); if(!v)return;
+    if(j===k&&swT.offsetParent){const go=u=>{if(!v.src)v.src=u; v.muted=true; const p=v.play(); p&&p.then(()=>v.classList.add("on")).catch(()=>{});}; IOS?getBlob(v.dataset.src).then(go).catch(()=>{}):go(v.dataset.src);}
+    else {v.pause(); v.classList.remove("on");}});
+  let swK=-1; const swSync=()=>{const k=swAt(); if(k===swK)return; swK=k; dots.forEach((d,j)=>{d.classList.toggle("on",j===k); j===k?d.setAttribute("aria-current","true"):d.removeAttribute("aria-current");}); swPlay(swSeen?k:-1);};
+  let swSeen=false; if("IntersectionObserver" in window) new IntersectionObserver(es=>{swSeen=es[0].isIntersecting; swPlay(swSeen?swK:-1);},{threshold:.4}).observe(swT);
+  swT.addEventListener("scroll",swSync,{passive:true});
+  swD.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)return; const k=dots.indexOf(b); swT.scrollTo({left:swC[k].offsetLeft-swC[0].offsetLeft, behavior:still?"auto":"smooth"});});
+  swSync();
+  const onSc=()=>{if(hov||!cv.offsetParent||!document.documentElement.classList.contains("pix-on"))return; const pb=cv.getBoundingClientRect().bottom, mid=pb+(innerHeight-pb)*.45; let best=0,bd=1e9;
     rows.forEach((r,k)=>{const b=r.getBoundingClientRect(), d=Math.abs((b.top+b.bottom)/2-mid); if(d<bd){bd=d; best=k;}}); activate(best);};
   addEventListener("scroll",onSc,{passive:true});
   addEventListener("resize",()=>{if(document.documentElement.classList.contains("pix-on")&&size()&&curSrc)sharp(curSrc);});
