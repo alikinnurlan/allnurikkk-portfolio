@@ -403,6 +403,11 @@ dialog.viewer::backdrop{background:rgba(8,7,6,.88)}
 .pr.on .pr-nm{color:var(--color-accent)} /* активная услуга загорается акцентом, как «Портфолио» на первом экране */
 .pr.on .label b{color:var(--color-accent)}
 .pr.on .pr-d{max-height:5em; opacity:1; margin-top:10px}
+/* подсказка при наведении: строку можно нажать и открыть работы */
+.pr-go{display:block; max-height:0; overflow:hidden; opacity:0; margin-top:0; font:600 .8125rem/1.4 var(--font-body); letter-spacing:.08em; text-transform:uppercase; color:var(--color-text); transition:max-height .35s, opacity .35s, margin .35s}
+.pr-go .arr{display:inline-block; color:var(--color-accent); transition:transform .15s}
+.pr.on .pr-go{max-height:2em; opacity:1; margin-top:14px}
+.pr:hover .pr-go .arr{transform:translateX(4px)}
 .pr.on .pr-m .arr{transform:translateX(4px); color:var(--color-accent)}
 .pr:focus-visible{outline:2px solid var(--color-focus); outline-offset:4px}
 .pix-view{position:relative; margin-left:56px; max-width:420px} /* линии упираются в ось «Процесса», окно с работами — с отступом от них */
@@ -1109,7 +1114,7 @@ dlg.addEventListener("touchend",e=>{if(!sx)return; const dx=e.changedTouches[0].
   const items=SERVICES.map((s,i)=>{const w=SVC_WORK[s[0]], L=DOORS[w.door].works, mine=w.tab?L.filter(x=>x.tab===w.tab):s[0]==="brand-photo"?L.filter(x=>x.tab!=="Луна"):L;
     return {i,name:NM[s[0]],desc:s[2],door:w.door,tab:w.tab||"",img:PIMG[s[0]]||w.img,loop:w.loop,title:(mine[0]&&mine[0].name)||"",n:mine.length};});
   list.innerHTML=items.map(it=>(it.cta?`<a class="pr" href="#order" data-i="${it.i}">`:`<button type="button" class="pr" data-i="${it.i}" data-door="${it.door}" data-tab="${it.tab}">`)
-    +`<span class="pr-t"><span class="pr-nm">${it.name}</span><span class="pr-d">${it.desc}</span></span>`+(it.cta?"</a>":"</button>")).join("");
+    +`<span class="pr-t"><span class="pr-nm">${it.name}</span><span class="pr-d">${it.desc}</span><span class="pr-go">Смотреть работы <span class="arr">→</span></span></span>`+(it.cta?"</a>":"</button>")).join("");
   const rows=[...list.querySelectorAll(".pr")];
   const cache={}, load=src=>cache[src]||(cache[src]=new Promise(res=>{const im=new Image(); im.decoding="async"; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src;}));
   let ctaSrc=null; const ctaImg=()=>{if(ctaSrc)return ctaSrc; const c=document.createElement("canvas"); c.width=400; c.height=500; const x=c.getContext("2d");
